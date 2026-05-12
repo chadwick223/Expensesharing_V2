@@ -20,7 +20,10 @@ class GroupMemberSerializer(serializers.ModelSerializer):
 
 
 class GroupSerializer(serializers.ModelSerializer):
+
+    created_by=BasicUserSerializer(read_only=True)
     members=GroupMemberSerializer(many=True,read_only=True)
+    
 
 
 
@@ -37,6 +40,14 @@ class GroupSerializer(serializers.ModelSerializer):
             'created_at'
         ]
 
+        def create(self,validated_data):
+
+            request=self
+
+            pass
+
         read_only_fields=['created_by','created_at']
+
+
         
 

@@ -21,6 +21,6 @@ class GroupListView(APIView):
         return Response(serializer.data)
         
 
-
+    
 
 

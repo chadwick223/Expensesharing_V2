@@ -1,7 +1,10 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from .manager import UserManager
+
 # Create your models here.
 class User(AbstractUser):
+    username = None # Remove the username field inherited from AbstractUser
     email=models.EmailField(unique=True,blank=False,null=False)
     name=models.CharField(max_length=100)
     avatar=models.ImageField(upload_to='avatars/',null=True,blank=True)
@@ -17,9 +20,11 @@ class User(AbstractUser):
     USERNAME_FIELD="email"
     REQUIRED_FIELDS=[]
 
+    objects = UserManager()
+
     def __str__(self):
 
-        return self.email
+        return f"{self.name} ({self.email})"
 
 class Group(models.Model):
     name=models.CharField(max_length=255,unique=True,null=False,blank=False)
@@ -81,6 +86,9 @@ class category(models.Model):
     name=models.CharField(max_length=100,unique=True,blank=False,null=False)
     icon=models.CharField(max_length=50,blank=True)
     color=models.CharField(max_length=20,blank=True)
+
+    class Meta:
+        verbose_name_plural = "Categories"
 
     def __str__(self):
 
